@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BDJ System" />
+  <title>BDJ System • Offline Event &amp; Seminar Hub</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+
+  <style>
+    /* ==========================================================================
+       100% OFFLINE-FIRST SELF-CONTAINED CSS (ZERO EXTERNAL FONTS OR CDNS)
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #94a3b8;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --sky-700: #0369a1;
+      --sky-600: #0284c7;
+      --sky-500: #0ea5e9;
+      --sky-100: #e0f2fe;
+      --sky-50: #f0f9ff;
+      --amber-800: #92400e;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-2xl: 0 20px 35px rgba(15, 23, 42, 0.25);
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .logo-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid rgba(125, 211, 252, 0.75);
+      background: transparent;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .logo-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-btn:active {
+      transform: scale(0.96);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #a7f3d0;
+      margin-top: 1px;
+    }
+
+    /* Live Connection & Offline Ready Pill */
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(6, 78, 59, 0.75);
+      color: #ecfdf5;
+    }
+
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.3);
+    }
+
+    .net-badge.is-offline {
+      background: rgba(146, 64, 14, 0.9);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+    }
+
+    .net-badge.is-offline .net-dot {
+      background-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-hdr {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-hdr:active {
+      transform: scale(0.97);
+    }
+
+    .btn-install {
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-install:hover {
+      background-color: #7dd3fc;
+    }
+
+    .btn-backup {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-backup:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Main Centered Container */
+    .main-wrap {
+      flex: 1;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* 3-Tab Navigation Switcher */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.5rem;
+      border-radius: 18px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.75rem 0.5rem;
+      border-radius: 13px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    @media (min-width: 600px) {
+      .tab-btn {
+        flex-direction: row;
+        font-size: 0.88rem;
+        gap: 0.5rem;
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+    }
+
+    /* Cards & Panels */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .panel.hidden, .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid #a7f3d0;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    .section-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Form Controls */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.4rem;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--emerald-600);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      border-radius: 16px;
+      border: none;
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-700);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* Quick Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+      color: var(--text-main);
+    }
+
+    .stat-val.sky { color: var(--sky-600); }
+    .stat-val.emerald { color: var(--emerald-600); }
+
+    /* Events List Grid */
+    .toolbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .toolbar-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .btn-sky {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: 14px;
+      border: none;
+      background: var(--sky-600);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-sky:hover {
+      background: var(--sky-700);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .seat-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+    }
+
+    .seat-pill.open {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid #a7f3d0;
+    }
+
+    .seat-pill.full {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid #fecdd3;
+    }
+
+    .event-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-page);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald-600);
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.full {
+      background: var(--rose-600);
+    }
+
+    .btn-event-reg {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald-600);
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-event-reg:hover:not(:disabled) {
+      background: var(--emerald-700);
+    }
+
+    .btn-event-reg:disabled {
+      background: var(--bg-page);
+      color: var(--text-soft);
+      cursor: not-allowed;
+    }
+
+    /* Participants Cards */
+    .participant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .participant-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    @media (min-width: 640px) {
+      .participant-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 0.18rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .status-tag.checked {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    .status-tag.reg {
+      background: var(--sky-100);
+      color: var(--sky-700);
+    }
+
+    .p-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+    }
+
+    .p-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .p-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.85rem;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-checkin {
+      background: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .btn-checkin:hover {
+      background: var(--emerald-700);
+    }
+
+    .btn-undo {
+      background: var(--bg-page);
+      color: var(--text-muted);
+    }
+
+    .btn-undo:hover {
+      background: var(--border-light);
+    }
+
+    .btn-pass {
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid #bae6fd;
+    }
+
+    .btn-pass:hover {
+      background: var(--sky-100);
+    }
+
+    .btn-del {
+      padding: 0.55rem;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--rose-600);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-del:hover {
+      background: var(--rose-50);
+      border-color: #fecdd3;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-2xl);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      animation: fadeSlide 0.2s ease-out;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head.emerald { background: var(--emerald-800); }
+    .modal-head.sky { background: var(--sky-700); }
+    .modal-head.dark { background: #0f172a; }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Digital Event Pass Card */
+    .pass-banner {
+      background: var(--emerald-800);
+      color: #ffffff;
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+    }
+
+    .pass-badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--emerald-600);
+    }
+
+    .qr-frame {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto;
+      border-radius: 18px;
+      background: var(--bg-subtle);
+      border: 2px dashed var(--border-strong);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pass-status-box {
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .pass-status-box.verified {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    .pass-status-box.confirmed {
+      background: var(--sky-100);
+      color: var(--sky-700);
+    }
+
+    /* Phone Wallpaper Preview Box */
+    .phone-preview {
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+      padding: 1.4rem;
+      text-align: center;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+
+    .phone-icon-tile {
+      width: 80px;
+      height: 80px;
+      margin: 0.5rem auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: #bae6fd;
+    }
+
+    .backup-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 0.9rem;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 340px;
+      width: calc(100% - 2.5rem);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .toast-item.success { background: var(--emerald-900); border: 1px solid var(--emerald-700); }
+    .toast-item.info { background: var(--sky-700); border: 1px solid var(--sky-500); }
+    .toast-item.warning { background: var(--amber-800); border: 1px solid var(--amber-500); }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .empty-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 2.25rem 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <!-- Signature Sky-Blue Open-Book BDJ DEMO App Icon -->
+        <button
+          type="button"
+          id="openAppPreviewBtn"
+          class="logo-btn"
+          title="Preview Home Screen Icon & Offline App Install"
+          aria-label="Preview Home Screen Icon & Offline App Install"
+        >
+          <svg id="bdjLogoSvg" viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bdjBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="55%" stop-color="#bae6fd" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+              <linearGradient id="bdjBookGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="120" height="120" rx="26" fill="url(#bdjBgGrad)" />
+            <rect x="3" y="3" width="114" height="114" rx="23" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" />
+            <!-- Open Book Outer Cover -->
+            <path d="M18 32 C34 27, 48 30, 60 37 C72 30, 86 27, 102 32 L102 82 C86 77, 72 80, 60 87 C48 80, 34 77, 18 82 Z" fill="url(#bdjBookGrad)" />
+            <!-- Open Book Inner White Pages -->
+            <path d="M22 35 C36 31, 48 33, 59 40 L59 82 C48 76, 36 74, 22 78 Z" fill="#f8fafc" />
+            <path d="M98 35 C84 31, 72 33, 61 40 L61 82 C72 76, 84 74, 98 78 Z" fill="#f1f5f9" />
+            <line x1="60" y1="38" x2="60" y2="85" stroke="#0369a1" stroke-width="2.2" />
+            <!-- Left Page Mini Checkmark & Gear -->
+            <path d="M28 43 L31 46 L37 40" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="46" cy="43" r="4" fill="none" stroke="#0284c7" stroke-width="2" />
+            <circle cx="46" cy="43" r="1.3" fill="#0284c7" />
+            <!-- Right Page Mini Bar Chart -->
+            <rect x="68" y="44" width="3.5" height="5" rx="0.8" fill="#0284c7" />
+            <rect x="74" y="41" width="3.5" height="8" rx="0.8" fill="#0284c7" />
+            <rect x="80" y="38" width="3.5" height="11" rx="0.8" fill="#0284c7" />
+            <rect x="86" y="42" width="3.5" height="7" rx="0.8" fill="#0284c7" />
+            <!-- Center Emblem -->
+            <rect x="25" y="51" width="70" height="22" rx="5" fill="#ffffff" fill-opacity="0.94" />
+            <text x="60" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="19" letter-spacing="1" fill="#0369a1">BDJ</text>
+            <!-- Bottom Label -->
+            <text x="60" y="103" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.8" fill="#0c4a6e">DEMO</text>
+          </svg>
+        </button>
+
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title">BDJ Event &amp; Seminar Hub</h1>
+            <span id="networkStatusBadge" class="net-badge" title="Works 100% offline with local browser storage">
+              <span class="net-dot"></span>
+              <span id="networkStatusText">Offline Ready</span>
+            </span>
+          </div>
+          <p class="brand-sub">SY 2026–2027 • 100% Offline Local System</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="headerInstallBtn" class="btn-hdr btn-install">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Install App</span>
+        </button>
+
+        <button type="button" id="openBackupModalBtn" class="btn-hdr btn-backup">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          <span>Backup / Sync</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="toast-container"></div>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+
+    <!-- 3 Large-Tap Navigation Tabs -->
+    <nav class="tab-bar" aria-label="Primary Navigation">
+      <button type="button" data-tab="register" class="tab-btn active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+        <span>1. Quick Register</span>
+      </button>
+
+      <button type="button" data-tab="events" class="tab-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        <span>2. Events List</span>
+      </button>
+
+      <button type="button" data-tab="participants" class="tab-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>3. Participants</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: QUICK REGISTER
+         ===================================================================== -->
+    <section id="panel-register" class="panel">
+      <div class="card">
+        <span class="pill-tag">Offline Step-by-Step Sign Up</span>
+        <h2 class="section-title">Register a Student for an Event</h2>
+        <p class="section-desc">Works without internet. Fill out the fields below to reserve a seat and generate a Digital Event Pass immediately.</p>
+
+        <form id="quickRegisterForm" class="form-stack">
+          <div>
+            <label for="regEventSelect" class="field-label">Select Campus Event or Seminar</label>
+            <select id="regEventSelect" class="field-select" required></select>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="regStudentId" class="field-label">Student ID Number</label>
+              <input
+                type="text"
+                id="regStudentId"
+                class="field-input"
+                required
+                placeholder="e.g., 2025-0012"
+              />
+            </div>
+
+            <div>
+              <label for="regSection" class="field-label">BDJ Department / Section</label>
+              <select id="regSection" class="field-select">
+                <option value="BDJ-ACT-2A">BDJ-ACT-2A</option>
+                <option value="BDJ-ACT-2B">BDJ-ACT-2B</option>
+                <option value="BDJ-IT-2A">BDJ-IT-2A</option>
+                <option value="BDJ-IS-2A">BDJ-IS-2A</option>
+                <option value="BDJ-CS-2A">BDJ-CS-2A</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="regFullName" class="field-label">Student Full Name (Last Name, First Name)</label>
+            <input
+              type="text"
+              id="regFullName"
+              class="field-input"
+              required
+              placeholder="e.g., Dela Cruz, Juan M."
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Confirm Registration &amp; View Pass</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Live KPI Counters -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">Events</p>
+          <p id="statTotalEvents" class="stat-val">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Registered</p>
+          <p id="statTotalRegs" class="stat-val sky">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Checked In</p>
+          <p id="statCheckedIn" class="stat-val emerald">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: EVENTS LIST
+         ===================================================================== -->
+    <section id="panel-events" class="panel hidden">
+      <div class="card">
+        <div class="toolbar-row">
+          <div>
+            <h2 class="section-title">Upcoming BDJ Events &amp; Seminars</h2>
+            <p class="section-desc">Tap any event card to register a student or create a new BDJ campus event offline.</p>
+          </div>
+
+          <button type="button" id="openNewEventModalBtn" class="btn-sky">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add New Event</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="eventsGrid" class="events-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: PARTICIPANTS & ONE-TAP CHECK-IN
+         ===================================================================== -->
+    <section id="panel-participants" class="panel hidden">
+      <div class="card">
+        <h2 class="section-title">Registered Students List</h2>
+        <p class="section-desc">Tap <strong>Check In</strong> upon arrival or open a student&apos;s <strong>Digital Pass</strong>—all stored locally offline.</p>
+
+        <div class="form-grid-2" style="margin-top: 1rem;">
+          <input
+            type="text"
+            id="participantSearchInput"
+            class="field-input"
+            placeholder="Search student name, ID, or pass code..."
+          />
+          <select id="participantEventFilter" class="field-select"></select>
+        </div>
+      </div>
+
+      <div id="participantsList" class="participant-list"></div>
+
+      <div id="participantsEmptyState" class="empty-box hidden">
+        <p style="font-weight: 800; color: #334155;">No participants found</p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.25rem;">Try another search or register a student in Tab 1.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    BDJ Event &amp; Seminar Hub • 100% Offline Standalone Web System • Auto-Saved in Browser
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: DIGITAL EVENT PASS
+       ===================================================================== -->
+  <div id="passModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="pass-banner">
+        <span class="pass-badge">BDJ Official Digital Event Pass</span>
+        <h3 id="passEventTitle" style="font-size: 1.15rem; font-weight: 800; margin-top: 0.5rem;">Event Name</h3>
+        <p id="passEventMeta" style="font-size: 0.78rem; color: #a7f3d0; margin-top: 0.2rem;">Date • Venue</p>
+      </div>
+
+      <div class="modal-body" style="text-align: center;">
+        <div class="qr-frame">
+          <svg width="100%" height="100%" viewBox="0 0 100 100" fill="#0f172a">
+            <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="16" y="16" width="12" height="12" rx="2"/>
+            <rect x="64" y="8" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="72" y="16" width="12" height="12" rx="2"/>
+            <rect x="8" y="64" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="16" y="72" width="12" height="12" rx="2"/>
+            <rect x="44" y="12" width="8" height="8"/>
+            <rect x="44" y="28" width="8" height="16"/>
+            <rect x="12" y="44" width="16" height="8"/>
+            <rect x="36" y="48" width="12" height="12"/>
+            <rect x="56" y="44" width="12" height="8"/>
+            <rect x="76" y="48" width="16" height="8"/>
+            <rect x="44" y="68" width="8" height="24"/>
+            <rect x="60" y="64" width="16" height="12"/>
+            <rect x="80" y="76" width="12" height="16"/>
+          </svg>
+        </div>
+
+        <div>
+          <p id="passTicketCode" style="font-family: monospace; font-size: 0.8rem; font-weight: 800; color: #64748b;">PASS-0000</p>
+          <h4 id="passStudentName" style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 0.15rem;">Student Name</h4>
+          <p id="passStudentSub" style="font-size: 0.85rem; font-weight: 700; color: #475569;">ID • Section</p>
+        </div>
+
+        <div id="passStatusBanner" class="pass-status-box confirmed">Confirmed Seat</div>
+
+        <button type="button" id="closePassModalBtn" class="btn-primary" style="background: #0f172a;">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: ADD NEW EVENT
+       ===================================================================== -->
+  <div id="newEventModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head sky">
+        <h3 style="font-size: 1rem; font-weight: 800;">Create New Offline Event</h3>
+        <button type="button" id="closeNewEventModalBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="newEventForm" class="modal-body">
+        <div>
+          <label for="evTitleInput" class="field-label">Event Title</label>
+          <input type="text" id="evTitleInput" class="field-input" required placeholder="e.g., UI/UX & Offline Web Workshop" />
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="evDateInput" class="field-label">Date &amp; Time</label>
+            <input type="text" id="evDateInput" class="field-input" required placeholder="Dec 05, 2026 • 9:00 AM" />
+          </div>
+          <div>
+            <label for="evCapacityInput" class="field-label">Max Seats</label>
+            <input type="number" id="evCapacityInput" class="field-input" required min="5" max="500" value="50" />
+          </div>
+        </div>
+
+        <div>
+          <label for="evVenueInput" class="field-label">Venue / Room</label>
+          <input type="text" id="evVenueInput" class="field-input" required placeholder="e.g., BDJ Audio-Visual Room" />
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.25rem;">
+          <button type="button" id="cancelNewEventBtn" class="btn-sm btn-undo">Cancel</button>
+          <button type="submit" class="btn-sky">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: OFFLINE BACKUP, RESTORE & CSV EXPORT
+       ===================================================================== -->
+  <div id="backupModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head emerald">
+        <div>
+          <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #a7f3d0;">Zero-Internet Data Transfer</span>
+          <h3 style="font-size: 1rem; font-weight: 800;">Offline Backup, Restore &amp; Export</h3>
+        </div>
+        <button type="button" id="closeBackupModalBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="backup-card">
+          <p style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">1. Export Records (Offline File)</p>
+          <p style="font-size: 0.78rem; color: #475569; margin: 0.25rem 0 0.75rem;">Download all events and registered students as a JSON backup or Excel-ready CSV file without internet.</p>
+          <div class="form-grid-2">
+            <button type="button" id="exportJsonBtn" class="btn-sky" style="width: 100%; font-size: 0.8rem;">
+              Export JSON Backup
+            </button>
+            <button type="button" id="exportCsvBtn" class="btn-primary" style="padding: 0.7rem; font-size: 0.8rem;">
+              Export Attendance CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="backup-card">
+          <p style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">2. Restore / Merge From Backup File</p>
+          <p style="font-size: 0.78rem; color: #475569; margin: 0.25rem 0 0.75rem;">Load a previously exported <code>.json</code> backup file from another phone or laptop.</p>
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="font-size: 0.8rem; width: 100%;" />
+        </div>
+
+        <div class="backup-card" style="background: #fff1f2; border-color: #fecdd3;">
+          <p style="font-size: 0.85rem; font-weight: 800; color: #9f1239;">3. Reset Sample Demo Data</p>
+          <p style="font-size: 0.78rem; color: #be123c; margin: 0.2rem 0 0.65rem;">Restore the default BDJ events and sample participants.</p>
+          <button type="button" id="resetDemoBtn" class="btn-sm" style="background: #e11d48; color: #ffffff;">
+            Reset to Default Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: MOBILE HOME SCREEN LAUNCHER & OFFLINE INSTALL GUIDE
+       ===================================================================== -->
+  <div id="appPreviewModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head dark">
+        <div>
+          <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8;">Offline Mobile App</span>
+          <h3 style="font-size: 1rem; font-weight: 800;">BDJ System Launcher &amp; Install</h3>
+        </div>
+        <button type="button" id="closeAppPreviewBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="phone-preview">
+          <p style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #cbd5e1;">Home Screen App Preview</p>
+          <div class="phone-icon-tile">
+            <img id="previewPngImg" alt="BDJ DEMO App Icon" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <span style="font-size: 0.9rem; font-weight: 800;">BDJ System</span>
+        </div>
+
+        <div class="form-grid-2">
+          <button type="button" id="triggerNativeInstallBtn" class="btn-primary" style="padding: 0.75rem; font-size: 0.82rem;">
+            Add to Home Screen
+          </button>
+          <a
+            id="downloadIconLink"
+            download="BDJ-System-Icon.png"
+            href="#"
+            class="btn-sky"
+            style="text-decoration: none; font-size: 0.82rem;"
+          >
+            Download Icon PNG
+          </a>
+        </div>
+
+        <div class="backup-card" style="font-size: 0.78rem; color: #475569; display: flex; flex-direction: column; gap: 0.45rem;">
+          <p style="font-weight: 800; color: #0f172a; font-size: 0.85rem;">How to use 100% offline on phone:</p>
+          <p><strong>1.</strong> Open this file in <strong>Chrome (Android)</strong> or <strong>Safari (iPhone)</strong>.</p>
+          <p><strong>2.</strong> Tap the browser menu &rarr; <strong>&ldquo;Add to Home Screen&rdquo;</strong> so <strong>BDJ System</strong> appears on your home screen.</p>
+          <p><strong>3.</strong> Turn on Airplane Mode or turn off Wi-Fi/Data—all registrations, passes, and check-ins continue working offline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * BDJ Event & Seminar Hub — 100% Offline Standalone System
+     * Zero external requests, localStorage persistence, offline Service Worker caching,
+     * and offline JSON/CSV backup & restore.
+     */
+    const STORAGE_KEY = 'bdj_offline_event_system_v2';
+    let deferredInstallPrompt = null;
+
+    /**
+     * 1. Live Online/Offline Network Status Monitor
+     */
+    function updateNetworkBadge() {
+      const badge = document.getElementById('networkStatusBadge');
+      const label = document.getElementById('networkStatusText');
+      if (!badge || !label) return;
+
+      if (navigator.onLine) {
+        badge.classList.remove('is-offline');
+        label.textContent = 'Offline Ready';
+      } else {
+        badge.classList.add('is-offline');
+        label.textContent = 'Offline Mode';
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkBadge();
+      showToast('Back online • Local offline storage synced.', 'info');
+    });
+
+    window.addEventListener('offline', () => {
+      updateNetworkBadge();
+      showToast('No internet detected • Running in 100% Offline Mode!', 'warning');
+    });
+
+    /**
+     * 2. Render BDJ DEMO SVG Icon to PNG & Wire Up Offline PWA Manifest + Service Worker
+     */
+    function setupOfflinePwaAssets() {
+      const svgEl = document.getElementById('bdjLogoSvg');
+      if (!svgEl) return;
+
+      const serializer = new XMLSerializer();
+      const svgString = serializer.serializeToString(svgEl);
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(svgUrl);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        document.getElementById('dynamicFavicon').href = pngDataUrl;
+        document.getElementById('dynamicAppleIcon').href = pngDataUrl;
+        document.getElementById('previewPngImg').src = pngDataUrl;
+        document.getElementById('downloadIconLink').href = pngDataUrl;
+
+        const manifestObj = {
+          name: 'BDJ System - Offline Event & Seminar Hub',
+          short_name: 'BDJ System',
+          description: '100% Offline BDJ Event & Seminar Registration and Attendance System',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#064e3b',
+          theme_color: '#065f46',
+          icons: [
+            {
+              src: pngDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable',
+            },
+          ],
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        document.getElementById('dynamicManifest').href = URL.createObjectURL(manifestBlob);
+      };
+      img.src = svgUrl;
+
+      // Register Cache-First Offline Service Worker when supported
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'bdj-offline-hub-v2';
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                return cached || fetch(event.request).then((resp) => {
+                  const copy = resp.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                  return resp;
+                }).catch(() => cached);
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (err) {
+          // Ignore in restricted iframe environments
+        }
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    /**
+     * 3. Default Offline Dataset & Storage Management
+     */
+    function getDefaultState() {
+      return {
+        events: [
+          {
+            id: 'ev-1',
+            title: 'BDJ Web Development Bootcamp 2026',
+            date: 'Nov 28, 2026 • 9:00 AM',
+            venue: 'BDJ Computer Lab 1',
+            capacity: 40,
+          },
+          {
+            id: 'ev-2',
+            title: 'BDJ Tech & Innovation Summit',
+            date: 'Dec 02, 2026 • 1:30 PM',
+            venue: 'BDJ Main Auditorium',
+            capacity: 120,
+          },
+          {
+            id: 'ev-3',
+            title: 'BDJ Database Design & SQL Workshop',
+            date: 'Dec 06, 2026 • 10:00 AM',
+            venue: 'BDJ Lecture Hall B',
+            capacity: 35,
+          },
+          {
+            id: 'ev-4',
+            title: 'BDJ Career Readiness & Portfolio Clinic',
+            date: 'Dec 10, 2026 • 2:00 PM',
+            venue: 'BDJ Audio-Visual Room',
+            capacity: 50,
+          },
+        ],
+        registrations: [
+          {
+            id: 'PASS-1001',
+            eventId: 'ev-1',
+            studentId: '2025-0001',
+            fullName: 'Abatay, Joros',
+            section: 'BDJ-ACT-2A',
+            checkedIn: true,
+          },
+          {
+            id: 'PASS-1002',
+            eventId: 'ev-1',
+            studentId: '2025-0002',
+            fullName: 'Añasco, Queen Aljean E.',
+            section: 'BDJ-ACT-2A',
+            checkedIn: true,
+          },
+          {
+            id: 'PASS-1003',
+            eventId: 'ev-2',
+            studentId: '2025-0003',
+            fullName: 'Alum, Brad Lynard T.',
+            section: 'BDJ-ACT-2A',
+            checkedIn: false,
+          },
+          {
+            id: 'PASS-1004',
+            eventId: 'ev-3',
+            studentId: '2025-0007',
+            fullName: 'Baguio, Jheia Rezz S.',
+            section: 'BDJ-ACT-2A',
+            checkedIn: false,
+          },
+          {
+            id: 'PASS-1005',
+            eventId: 'ev-2',
+            studentId: '2025-0009',
+            fullName: 'Cabalida, Nexa S.',
+            section: 'BDJ-ACT-2A',
+            checkedIn: true,
+          },
+        ],
+      };
+    }
+
+    let appState = {
+      activeTab: 'register',
+      data: loadData(),
+    };
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.events) && Array.isArray(parsed.registrations)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Using default offline state');
+      }
+      return getDefaultState();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+      } catch (e) {
+        showToast('Storage warning: Browser local storage is full.', 'warning');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(text, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      el.textContent = text;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ['register', 'events', 'participants'].forEach((name) => {
+        document.getElementById(`panel-${name}`).classList.toggle('hidden', name !== tabName);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      renderAll();
+    }
+
+    function getEventRegisteredCount(eventId) {
+      return appState.data.registrations.filter((r) => r.eventId === eventId).length;
+    }
+
+    function renderStatsAndDropdowns() {
+      const totalEvents = appState.data.events.length;
+      const totalRegs = appState.data.registrations.length;
+      const checkedIn = appState.data.registrations.filter((r) => r.checkedIn).length;
+
+      document.getElementById('statTotalEvents').textContent = totalEvents;
+      document.getElementById('statTotalRegs').textContent = totalRegs;
+      document.getElementById('statCheckedIn').textContent = checkedIn;
+
+      // Populate Quick Register Event Select
+      const regSelect = document.getElementById('regEventSelect');
+      const prevRegVal = regSelect.value;
+      regSelect.innerHTML = appState.data.events
+        .map((ev) => {
+          const taken = getEventRegisteredCount(ev.id);
+          const left = Math.max(0, ev.capacity - taken);
+          const disabled = left === 0 ? 'disabled' : '';
+          return `<option value="${escapeHtml(ev.id)}" ${disabled}>${escapeHtml(ev.title)} (${left} seats left)</option>`;
+        })
+        .join('');
+      if (prevRegVal && appState.data.events.some((e) => e.id === prevRegVal)) {
+        regSelect.value = prevRegVal;
+      }
+
+      // Populate Participant Filter Select
+      const filterSelect = document.getElementById('participantEventFilter');
+      const prevFilterVal = filterSelect.value || 'ALL';
+      filterSelect.innerHTML =
+        `<option value="ALL">All Events (${totalRegs})</option>` +
+        appState.data.events
+          .map((ev) => {
+            const count = getEventRegisteredCount(ev.id);
+            return `<option value="${escapeHtml(ev.id)}">${escapeHtml(ev.title)} (${count})</option>`;
+          })
+          .join('');
+      filterSelect.value = prevFilterVal;
+    }
+
+    function renderEventsGrid() {
+      const grid = document.getElementById('eventsGrid');
+      grid.innerHTML = appState.data.events
+        .map((ev) => {
+          const taken = getEventRegisteredCount(ev.id);
+          const left = Math.max(0, ev.capacity - taken);
+          const isFull = left === 0;
+          const pct = Math.min(100, Math.round((taken / Math.max(1, ev.capacity)) * 100));
+
+          return `
+            <div class="event-card">
+              <div>
+                <div class="event-top">
+                  <span class="seat-pill ${isFull ? 'full' : 'open'}">
+                    ${isFull ? 'Full' : `${left} Seats Available`}
+                  </span>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: #64748b;">${taken} / ${ev.capacity} joined</span>
+                </div>
+                <h3 class="event-title">${escapeHtml(ev.title)}</h3>
+                <p class="event-meta">
+                  <svg width="16" height="16" fill="none" stroke="#059669" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>${escapeHtml(ev.date)}</span>
+                </p>
+                <p class="event-meta">
+                  <svg width="16" height="16" fill="none" stroke="#0284c7" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>${escapeHtml(ev.venue)}</span>
+                </p>
+                <div class="progress-track">
+                  <div class="progress-fill ${isFull ? 'full' : ''}" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-register-event="${escapeHtml(ev.id)}"
+                class="btn-event-reg"
+                ${isFull ? 'disabled' : ''}
+              >
+                ${isFull ? 'Event Full' : 'Register Student Here →'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderParticipantsList() {
+      const search = document.getElementById('participantSearchInput').value.trim().toLowerCase();
+      const eventFilter = document.getElementById('participantEventFilter').value;
+
+      const filtered = appState.data.registrations.filter((reg) => {
+        if (eventFilter !== 'ALL' && reg.eventId !== eventFilter) return false;
+        if (search) {
+          const text = `${reg.fullName} ${reg.studentId} ${reg.section} ${reg.id}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('participantsList');
+      const emptyEl = document.getElementById('participantsEmptyState');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = filtered
+        .map((reg) => {
+          const ev = appState.data.events.find((e) => e.id === reg.eventId) || { title: 'BDJ Campus Event' };
+          return `
+            <div class="participant-card">
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <span style="font-family: monospace; font-size: 0.78rem; font-weight: 800; color: #64748b;">${escapeHtml(reg.id)}</span>
+                  <span class="status-tag ${reg.checkedIn ? 'checked' : 'reg'}">
+                    ${reg.checkedIn ? '✓ Checked In' : 'Registered'}
+                  </span>
+                </div>
+                <h3 class="p-name">${escapeHtml(reg.fullName)}</h3>
+                <p class="p-sub">
+                  <strong style="color: #334155;">${escapeHtml(reg.studentId)}</strong> • ${escapeHtml(reg.section)} •
+                  <strong style="color: #047857;">${escapeHtml(ev.title)}</strong>
+                </p>
+              </div>
+
+              <div class="p-actions">
+                <button
+                  type="button"
+                  data-action="toggle-checkin"
+                  data-reg-id="${escapeHtml(reg.id)}"
+                  class="btn-sm ${reg.checkedIn ? 'btn-undo' : 'btn-checkin'}"
+                >
+                  ${reg.checkedIn ? 'Undo Check-In' : '✓ Check In'}
+                </button>
+
+                <button
+                  type="button"
+                  data-action="view-pass"
+                  data-reg-id="${escapeHtml(reg.id)}"
+                  class="btn-sm btn-pass"
+                >
+                  View Pass
+                </button>
+
+                <button
+                  type="button"
+                  data-action="remove-reg"
+                  data-reg-id="${escapeHtml(reg.id)}"
+                  class="btn-del"
+                  title="Remove Registration"
+                  aria-label="Remove Registration"
+                >
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openDigitalPass(regId) {
+      const reg = appState.data.registrations.find((r) => r.id === regId);
+      if (!reg) return;
+      const ev = appState.data.events.find((e) => e.id === reg.eventId) || {
+        title: 'BDJ Campus Event',
+        date: 'SY 2026–2027',
+        venue: 'BDJ Main Campus',
+      };
+
+      document.getElementById('passEventTitle').textContent = ev.title;
+      document.getElementById('passEventMeta').textContent = `${ev.date} • ${ev.venue}`;
+      document.getElementById('passTicketCode').textContent = reg.id;
+      document.getElementById('passStudentName').textContent = reg.fullName;
+      document.getElementById('passStudentSub').textContent = `${reg.studentId} • ${reg.section}`;
+
+      const banner = document.getElementById('passStatusBanner');
+      if (reg.checkedIn) {
+        banner.className = 'pass-status-box verified';
+        banner.textContent = '✓ Attendance Verified • Checked In';
+      } else {
+        banner.className = 'pass-status-box confirmed';
+        banner.textContent = 'Confirmed Seat • Present at Entrance';
+      }
+
+      document.getElementById('passModal').classList.remove('hidden');
+    }
+
+    function renderAll() {
+      renderStatsAndDropdowns();
+      renderEventsGrid();
+      renderParticipantsList();
+    }
+
+    /**
+     * Offline File Download Helper (Works with 0 Network Connection)
+     */
+    function triggerOfflineDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNetworkBadge();
+      setupOfflinePwaAssets();
+
+      // Navigation tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Quick Register Form
+      document.getElementById('quickRegisterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const eventId = document.getElementById('regEventSelect').value;
+        const studentId = document.getElementById('regStudentId').value.trim();
+        const section = document.getElementById('regSection').value;
+        const fullName = document.getElementById('regFullName').value.trim();
+
+        if (!eventId || !studentId || !fullName) return;
+
+        const ev = appState.data.events.find((item) => item.id === eventId);
+        const taken = getEventRegisteredCount(eventId);
+        if (ev && taken >= ev.capacity) {
+          showToast('Sorry, this event has reached full capacity.', 'warning');
+          return;
+        }
+
+        const newId = `PASS-${1001 + appState.data.registrations.length}`;
+        appState.data.registrations.unshift({
+          id: newId,
+          eventId,
+          studentId,
+          fullName,
+          section,
+          checkedIn: false,
+        });
+
+        saveData();
+        renderAll();
+        document.getElementById('regStudentId').value = '';
+        document.getElementById('regFullName').value = '';
+        showToast(`Saved offline! Pass ${newId} created for ${fullName}.`, 'success');
+        openDigitalPass(newId);
+      });
+
+      // Event Card "Register Student Here" Shortcut
+      document.getElementById('eventsGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-register-event]');
+        if (!btn) return;
+        switchTab('register');
+        document.getElementById('regEventSelect').value = btn.dataset.registerEvent;
+        document.getElementById('regStudentId').focus();
+      });
+
+      // Participants Actions
+      document.getElementById('participantsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const regId = btn.dataset.regId;
+        const reg = appState.data.registrations.find((r) => r.id === regId);
+        if (!reg) return;
+
+        if (action === 'toggle-checkin') {
+          reg.checkedIn = !reg.checkedIn;
+          saveData();
+          renderAll();
+          showToast(
+            reg.checkedIn ? `${reg.fullName} checked in!` : `Check-in undone for ${reg.fullName}.`,
+            reg.checkedIn ? 'success' : 'info'
+          );
+        } else if (action === 'view-pass') {
+          openDigitalPass(reg.id);
+        } else if (action === 'remove-reg') {
+          appState.data.registrations = appState.data.registrations.filter((r) => r.id !== regId);
+          saveData();
+          renderAll();
+          showToast(`Removed registration for ${reg.fullName}.`, 'warning');
+        }
+      });
+
+      document.getElementById('participantSearchInput').addEventListener('input', renderParticipantsList);
+      document.getElementById('participantEventFilter').addEventListener('change', renderParticipantsList);
+
+      // Digital Pass Modal
+      document.getElementById('closePassModalBtn').addEventListener('click', () => {
+        document.getElementById('passModal').classList.add('hidden');
+      });
+
+      // New Event Modal
+      const newEventModal = document.getElementById('newEventModal');
+      document.getElementById('openNewEventModalBtn').addEventListener('click', () => {
+        newEventModal.classList.remove('hidden');
+      });
+      document.getElementById('closeNewEventModalBtn').addEventListener('click', () => {
+        newEventModal.classList.add('hidden');
+      });
+      document.getElementById('cancelNewEventBtn').addEventListener('click', () => {
+        newEventModal.classList.add('hidden');
+      });
+
+      document.getElementById('newEventForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('evTitleInput').value.trim();
+        const date = document.getElementById('evDateInput').value.trim();
+        const venue = document.getElementById('evVenueInput').value.trim();
+        const capacity = Math.max(5, parseInt(document.getElementById('evCapacityInput').value, 10) || 40);
+
+        if (!title || !date || !venue) return;
+
+        appState.data.events.unshift({
+          id: `ev-${Date.now()}`,
+          title,
+          date,
+          venue,
+          capacity,
+        });
+
+        saveData();
+        renderAll();
+        e.target.reset();
+        newEventModal.classList.add('hidden');
+        showToast(`Created offline event "${title}"!`, 'success');
+      });
+
+      // Offline Backup, Restore & Export Modal
+      const backupModal = document.getElementById('backupModal');
+      document.getElementById('openBackupModalBtn').addEventListener('click', () => {
+        backupModal.classList.remove('hidden');
+      });
+      document.getElementById('closeBackupModalBtn').addEventListener('click', () => {
+        backupModal.classList.add('hidden');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify(appState.data, null, 2);
+        triggerOfflineDownload(payload, 'BDJ-Event-Hub-Offline-Backup.json', 'application/json');
+        showToast('Offline JSON backup downloaded!', 'success');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Pass Code', 'Student ID', 'Full Name', 'Section', 'Event Title', 'Attendance Status']];
+        appState.data.registrations.forEach((reg) => {
+          const ev = appState.data.events.find((e) => e.id === reg.eventId) || { title: 'BDJ Event' };
+          rows.push([
+            reg.id,
+            reg.studentId,
+            `"${reg.fullName.replace(/"/g, '""')}"`,
+            reg.section,
+            `"${ev.title.replace(/"/g, '""')}"`,
+            reg.checkedIn ? 'Checked In' : 'Registered',
+          ]);
+        });
+        const csvText = rows.map((r) => r.join(',')).join('\n');
+        triggerOfflineDownload(csvText, 'BDJ-Event-Attendance-Report.csv', 'text/csv;charset=utf-8;');
+        showToast('Attendance CSV exported offline!', 'success');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!imported || !Array.isArray(imported.events) || !Array.isArray(imported.registrations)) {
+              showToast('Invalid BDJ backup file format.', 'warning');
+              return;
+            }
+            appState.data = imported;
+            saveData();
+            renderAll();
+            backupModal.classList.add('hidden');
+            showToast('Offline backup restored successfully!', 'success');
+          } catch (err) {
+            showToast('Could not read JSON backup file.', 'warning');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        appState.data = getDefaultState();
+        saveData();
+        renderAll();
+        backupModal.classList.add('hidden');
+        showToast('Default BDJ sample data restored!', 'info');
+      });
+
+      // Home Screen App Preview & Install Modal
+      const appPreviewModal = document.getElementById('appPreviewModal');
+      document.getElementById('openAppPreviewBtn').addEventListener('click', () => {
+        appPreviewModal.classList.remove('hidden');
+      });
+      document.getElementById('headerInstallBtn').addEventListener('click', () => {
+        appPreviewModal.classList.remove('hidden');
+      });
+      document.getElementById('closeAppPreviewBtn').addEventListener('click', () => {
+        appPreviewModal.classList.add('hidden');
+      });
+
+      document.getElementById('triggerNativeInstallBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Installing "BDJ System" for offline use!', 'success');
+            appPreviewModal.classList.add('hidden');
+          }
+          deferredInstallPrompt = null;
+        } else {
+          showToast('Use your browser menu -> "Add to Home Screen" to pin BDJ System!', 'info');
+        }
+      });
+
+      // Initialize Tab 1
+      switchTab('register');
+    });
+  </script>
+</body>
+</html>
